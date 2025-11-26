@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación Web Full Stack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===========================
+        ENCABEZADO PRINCIPAL
+=========================== -->
+<header class="hero">
+    <h1>🌐 Aplicación Web Full Stack</h1>
+    <p>Frontend + Backend</p>
+
+    <!-- Botones de navegación rápida -->
+    <nav class="nav-sections">
+        <button onclick="scrollToSection('npm')">NPM & Node.js</button>
+        <button onclick="scrollToSection('servidores')">Servidores Web</button>
+        <button onclick="scrollToSection('apis')">APIs</button>
+        <button onclick="scrollToSection('html-api')">HTML & API REST</button>
+        <button onclick="scrollToSection('javascript')">JavaScript</button>
+        <button onclick="scrollToSection('backend')">Conexión Backend</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- ==================================
+        SECCIÓN: NPM y Node.js
+    =================================== -->
+    <section class="card" id="npm">
+        <h2>📦 ¿Qué es NPM con Node.js?</h2>
+        <p>NPM es el gestor de paquetes oficial de Node.js. Permite instalar librerías, frameworks y herramientas.</p>
+        <img src="https://miro.medium.com/1*y5YLuOKO5XM7MOzve6XsDQ.png" alt="NPM Explicación" class="img-card">
+
+        <h3>🛠️ Configuración de un entorno de desarrollo</h3>
+        <p>Incluye instalar Node.js, crear un proyecto con <code>npm init</code> y organizar carpetas. Ejemplo:</p>
+        <pre>
+$ mkdir mi-proyecto
+$ cd mi-proyecto
+$ npm init -y
+        </pre>
+
+        <h3>🚀 Creación de un servidor web con Node.js</h3>
+        <p>Usando Express podemos crear un servidor que procese peticiones y envíe respuestas. Ejemplo:</p>
+        <pre>
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => res.send('Hola mundo'));
+app.listen(3000);
+        </pre>
+
+        <h3>🔗 Conexión entre Frontend y Backend</h3>
+        <p>Se hace mediante Fetch API, enviando solicitudes HTTP y recibiendo datos en JSON:</p>
+        <pre>
+fetch('/api/mensaje')
+  .then(res => res.json())
+  .then(data => console.log(data));
+        </pre>
+    </section>
+
+    <!-- ==================================
+        SECCIÓN: Servidores Web
+    =================================== -->
+    <section class="card" id="servidores">
+        <h2>🖥️ ¿Qué son los Servidores Web?</h2>
+        <p>Programas que reciben solicitudes desde clientes y responden con contenido o datos.</p>
+        <img src="https://concepto.de/wp-content/uploads/2019/04/servidor-web-e1555874258468.jpg" alt="Servidores Web" class="img-card">
+
+        <h3>⚙️ Configuración básica</h3>
+        <p>Se define un puerto, se configuran rutas y se crean respuestas:</p>
+        <pre>
+app.get('/inicio', (req, res) => res.send('Bienvenido'));
+        </pre>
+
+        <h3>📩 Manejo de rutas, peticiones y respuestas</h3>
+        <p>Las rutas determinan qué responder según la URL y tipo de petición:</p>
+        <pre>
+app.post('/datos', (req, res) => {
+  console.log(req.body);
+  res.send('Datos recibidos');
+});
+        </pre>
+    </section>
+
+    <!-- ==================================
+        SECCIÓN: APIs
+    =================================== -->
+    <section class="card" id="apis">
+        <h2>📡 ¿Para qué consumir APIs?</h2>
+        <p>Para obtener datos desde servicios externos y mostrarlos dinámicamente.</p>
+        <img src="https://appmaster.io/api/_files/PqV7MuNwv89GrZvBd4LNNK/download/" alt="APIs Explicación" class="img-card">
+
+        <h3>🔍 Fetch API con JavaScript</h3>
+        <p>Permite enviar solicitudes HTTP desde el navegador:</p>
+        <pre>
+fetch('https://api.example.com/usuarios')
+  .then(res => res.json())
+  .then(data => console.log(data));
+        </pre>
+
+        <h3>📦 Manejo de datos en JSON</h3>
+        <p>JSON es el formato estándar para enviar y recibir datos:</p>
+        <pre>
+{
+  "nombre": "Ana",
+  "edad": 25
+}
+        </pre>
+    </section>
+
+    <!-- ==================================
+        SECCIÓN: HTML / API REST
+    =================================== -->
+    <section class="card" id="html-api">
+        <h2>📄 ¿Qué es HTML?</h2>
+        <p>HTML estructura el contenido de la web: títulos, textos, botones, imágenes, enlaces, etc.</p>
+        <img src="https://kinsta.com/wp-content/uploads/2021/03/HTML-5-Badge-Logo.png" alt="HTML Explicación" class="img-card">
+
+        <h2>🔗 API REST con JavaScript</h2>
+        <p>Permite que aplicaciones se comuniquen usando HTTP y JavaScript:</p>
+        <pre>
+fetch('/api/productos')
+  .then(res => res.json())
+  .then(data => console.log(data));
+        </pre>
+    </section>
+
+    <!-- ==================================
+        SECCIÓN: JavaScript
+    =================================== -->
+    <section class="card" id="javascript">
+        <h2>⚙️ Programación en JavaScript</h2>
+        <p>JavaScript añade interacción, lógica, animaciones y conexión con APIs.</p>
+
+        <h3>📦 Objetos dentro de objetos y métodos</h3>
+        <p>Ejemplo de objeto con método:</p>
+        <pre>
+const persona = {
+  nombre: "Ana",
+  edad: 25,
+  saludar() {
+    console.log(`Hola, soy ${this.nombre}`);
+  }
+};
+persona.saludar();
+        </pre>
+
+        <h3>🔍 Destructuración de objetos y arreglos</h3>
+        <p>Extraer valores de forma rápida:</p>
+        <pre>
+const { nombre, edad } = persona;
+const [x, y] = [10, 20];
+        </pre>
+
+        <h3>📝 var, let y const</h3>
+        <ul>
+            <li><strong>var:</strong> antiguo, menos seguro.</li>
+            <li><strong>let:</strong> permite cambiar valores, alcance de bloque.</li>
+            <li><strong>const:</strong> no cambia, recomendado.</li>
+        </ul>
+    </section>
+
+    <!-- ==================================
+        SECCIÓN: Conexión con el backend
+    =================================== -->
+    <section class="card" id="backend">
+        <h2>📨 Conexión con el Backend</h2>
+
+        <button id="btnGet">Hacer GET</button>
+        <button id="btnPost">Hacer POST</button>
+
+        <pre id="respuesta">Aquí aparecerá la respuesta del servidor...</pre>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+    // Función para navegación suave entre secciones
+    function scrollToSection(id) {
+        const element = document.getElementById(id);
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+</script>
+
+</body>
+</html>

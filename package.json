@@ -1,0 +1,17 @@
+{
+  "name": "proyecto-web-fullstack",
+  "version": "1.0.0",
+  "description": "Aplicación web sencilla con frontend y backend ",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "Nemrod Romero",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
